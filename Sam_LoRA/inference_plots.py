@@ -86,7 +86,7 @@ def inference_model(sam_model, image_path, filename, mask_path=None, bbox=None, 
 
 # Open configuration file
 with open("./config.yaml", "r") as ymlfile:
-   config_file = yaml.load(ymlfile, Loader=yaml.Loader)
+   config_file = yaml.load(ymlfile, Loader=yaml.SafeLoader)
 
 # Open annotation file
 f = open('annotations.json')

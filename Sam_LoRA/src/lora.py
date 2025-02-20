@@ -170,4 +170,4 @@ class LoRA_sam(nn.Module):
                 w_B_linear.weight = nn.Parameter(saved_tensor)
 
 with open("/teamspace/studios/this_studio/Sam_LoRA/config.yaml", "r") as ymlfile:
-   config_file = yaml.load(ymlfile, Loader=yaml.Loader)
+   config_file = yaml.load(ymlfile, Loader=yaml.SafeLoader)

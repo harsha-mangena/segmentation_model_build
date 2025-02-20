@@ -11,7 +11,7 @@ import cv2
 import torch
 
 with open("./config.yaml", "r") as ymlfile:
-        config_file = yaml.load(ymlfile, Loader=yaml.Loader)
+        config_file = yaml.load(ymlfile, Loader=yaml.SafeLoader)
 
 device = device = "cuda" if torch.cuda.is_available() else "cpu"
 colors = (255, 0, 0)
