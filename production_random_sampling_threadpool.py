@@ -24,7 +24,7 @@ def fetch_image_urls(offsets, query_url):
     results = []
     for offset in offsets:
         try:
-            response = requests.get(f"{query_url}offset={offset}&limit=1")
+            response = requests.get(f"{query_url}offset={offset}&limit=1", timeout=60)
             json_body = json.loads(response.content)
             tree_data = json_body.get('trees', [])
             if tree_data:

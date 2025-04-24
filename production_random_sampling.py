@@ -30,7 +30,7 @@ def main():
         while count < opts.total_count:
             try:
                 r = random.randint(0, opts.total)
-                response = requests.get(f"{opts.query_url}offset={r}&limit=1")
+                response = requests.get(f"{opts.query_url}offset={r}&limit=1", timeout=60)
                 json_body = json.load(BytesIO(response.content))
                 tree_data = json_body.get('trees', [])
                 if tree_data:

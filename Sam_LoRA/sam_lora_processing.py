@@ -102,7 +102,7 @@ def main():
             break
         to_read = row[opts.file_column_name] 
         try:
-            response = requests.get(to_read)
+            response = requests.get(to_read, timeout=60)
             image = flip(Image.open(BytesIO(response.content)))
         except Exception as e:
             print("An error occurred:", e)
