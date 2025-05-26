@@ -81,7 +81,7 @@ def main():
     from src.lora import LoRA_sam
 
     with open(opts.sam_yaml_path, "r") as ymlfile:
-       config_file = yaml.load(ymlfile, Loader=yaml.Loader)
+       config_file = yaml.load(ymlfile, Loader=yaml.SafeLoader)
     
     lora = torch.load(config_file["SAM"]["CHECKPOINT"])
     processor = Samprocessor(lora.sam)

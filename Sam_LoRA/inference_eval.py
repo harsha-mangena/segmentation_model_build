@@ -26,7 +26,7 @@ device = "cuda" if torch.cuda.is_available() else "cpu"
 seg_loss = monai.losses.DiceCELoss(sigmoid=True, squared_pred=True, reduction='mean')
 # Load the config file
 with open("./config.yaml", "r") as ymlfile:
-   config_file = yaml.load(ymlfile, Loader=yaml.Loader)
+   config_file = yaml.load(ymlfile, Loader=yaml.SafeLoader)
 rank_list = [2, 4, 6, 8, 16, 32, 64, 128, 256, 512]
 rank_loss = []
 total_baseline_loss = []

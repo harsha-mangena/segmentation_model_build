@@ -22,7 +22,7 @@ The model is saved at the end as a safetensor.
 """
 # Load the config file
 with open("./config.yaml", "r") as ymlfile:
-   config_file = yaml.load(ymlfile, Loader=yaml.Loader)
+   config_file = yaml.load(ymlfile, Loader=yaml.SafeLoader)
 
 # Take dataset path
 train_dataset_path = config_file["DATASET"]["TRAIN_PATH"]
