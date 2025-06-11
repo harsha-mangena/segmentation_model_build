@@ -13,6 +13,7 @@ from pathlib import Path
 import pandas as pd
 import torch
 from torch.utils.mobile_optimizer import optimize_for_mobile
+from security import safe_command
 
 FILE = Path(__file__).resolve()
 ROOT = FILE.parents[0]  # YOLO root directory
@@ -149,7 +150,7 @@ def export_openvino(file, metadata, half, prefix=colorstr('OpenVINO:')):
     f = str(file).replace('.pt', f'_openvino_model{os.sep}')
 
     cmd = f"mo --input_model {file.with_suffix('.onnx')} --output_dir {f} --data_type {'FP16' if half else 'FP32'}"
-    subprocess.run(cmd.split(), check=True, env=os.environ)  # export
+    safe_command.run(subprocess.run, cmd.split(), check=True, env=os.environ)  # export
     yaml_save(Path(f) / file.with_suffix('.yaml').name, metadata)  # add metadata.yaml
     return f, None
 
@@ -367,15 +368,15 @@ def export_edgetpu(file, prefix=colorstr('Edge TPU:')):
                 'curl https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -',
                 'echo "deb https://packages.cloud.google.com/apt coral-edgetpu-stable main" | sudo tee /etc/apt/sources.list.d/coral-edgetpu.list',
                 'sudo apt-get update', 'sudo apt-get install edgetpu-compiler'):
-            subprocess.run(c if sudo else c.replace('sudo ', ''), shell=True, check=True)
-    ver = subprocess.run(cmd, shell=True, capture_output=True, check=True).stdout.decode().split()[-1]
+            safe_command.run(subprocess.run, c if sudo else c.replace('sudo ', ''), shell=True, check=True)
+    ver = safe_command.run(subprocess.run, cmd, shell=True, capture_output=True, check=True).stdout.decode().split()[-1]
 
     LOGGER.info(f'\n{prefix} starting export with Edge TPU compiler {ver}...')
     f = str(file).replace('.pt', '-int8_edgetpu.tflite')  # Edge TPU model
     f_tfl = str(file).replace('.pt', '-int8.tflite')  # TFLite model
 
     cmd = f"edgetpu_compiler -s -d -k 10 --out_dir {file.parent} {f_tfl}"
-    subprocess.run(cmd.split(), check=True)
+    safe_command.run(subprocess.run, cmd.split(), check=True)
     return f, None
 
 
@@ -392,7 +393,7 @@ def export_tfjs(file, prefix=colorstr('TensorFlow.js:')):
 
     cmd = f'tensorflowjs_converter --input_format=tf_frozen_model ' \
           f'--output_node_names=Identity,Identity_1,Identity_2,Identity_3 {f_pb} {f}'
-    subprocess.run(cmd.split())
+    safe_command.run(subprocess.run, cmd.split())
 
     json = Path(f_json).read_text()
     with open(f_json, 'w') as j:  # sort JSON Identity_* in ascending order
