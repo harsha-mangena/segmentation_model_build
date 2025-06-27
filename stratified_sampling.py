@@ -1,10 +1,10 @@
-import requests  # total count ~ 6573422
 from io import BytesIO
 import json
 import random
 import csv
 import argparse
 from tqdm import tqdm  # Import tqdm for progress bar
+from security import safe_requests
 
 def get_argparser():
     parser = argparse.ArgumentParser()
@@ -33,7 +33,7 @@ def main():
             try:
                 r = random.randint(0, opts.total)
                 
-                response = requests.get(f"{opts.query_url}offset={r}&limit={opts.query_limit}")
+                response = safe_requests.get(f"{opts.query_url}offset={r}&limit={opts.query_limit}")
                 json_body = json.load(BytesIO(response.content))
                 tree_data = json_body.get('trees', [])
                 #print(tree_data)

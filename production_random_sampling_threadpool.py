@@ -1,10 +1,10 @@
-import requests
 import json
 import random
 import csv
 import argparse
 from tqdm import tqdm
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from security import safe_requests
 
 def get_argparser():
     parser = argparse.ArgumentParser()
@@ -24,7 +24,7 @@ def fetch_image_urls(offsets, query_url):
     results = []
     for offset in offsets:
         try:
-            response = requests.get(f"{query_url}offset={offset}&limit=1")
+            response = safe_requests.get(f"{query_url}offset={offset}&limit=1")
             json_body = json.loads(response.content)
             tree_data = json_body.get('trees', [])
             if tree_data:

@@ -19,13 +19,13 @@ import argparse
 from dotenv import load_dotenv
 import boto3
 import pandas as pd
-import requests
 from PIL import Image
 import numpy as np
 from io import BytesIO
 import urllib.request
 import io
 from urllib.parse import urlparse
+from security import safe_requests
 
 home = os.getcwd()
 
@@ -102,7 +102,7 @@ def main():
             break
         to_read = row[opts.file_column_name] 
         try:
-            response = requests.get(to_read)
+            response = safe_requests.get(to_read)
             image = flip(Image.open(BytesIO(response.content)))
         except Exception as e:
             print("An error occurred:", e)

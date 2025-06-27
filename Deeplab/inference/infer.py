@@ -26,7 +26,7 @@ from PIL import Image, ExifTags
 import re
 import io 
 from io import BytesIO
-import requests
+from security import safe_requests
 
 
 def get_s3_bucket(bucket_name):
@@ -78,7 +78,7 @@ def show(to_read, my_bucket=None, size=(10, 10)):
     if isinstance(to_read, Image.Image):
         image = flip(to_read)
     elif is_url(to_read):
-        response = requests.get(to_read)
+        response = safe_requests.get(to_read)
         image = flip(Image.open(BytesIO(response.content)))
     elif is_s3_object_key(to_read) and my_bucket is not None:
         s3_object = my_bucket.Object(to_read).get()

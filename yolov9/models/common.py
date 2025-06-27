@@ -15,7 +15,6 @@ from typing import Optional
 import cv2
 import numpy as np
 import pandas as pd
-import requests
 import torch
 import torch.nn as nn
 from IPython.display import display
@@ -29,6 +28,7 @@ from yolo_utils.general import (LOGGER, ROOT, Profile, check_requirements, check
                            xywh2xyxy, xyxy2xywh, yaml_load)
 from yolo_utils.plots import Annotator, colors, save_one_box
 from yolo_utils.torch_utils import copy_attr, smart_inference_mode
+from security import safe_requests
 
 
 def autopad(k, p=None, d=1):  # kernel, padding, dilation
@@ -1022,7 +1022,7 @@ class AutoShape(nn.Module):
             for i, im in enumerate(ims):
                 f = f'image{i}'  # filename
                 if isinstance(im, (str, Path)):  # filename or uri
-                    im, f = Image.open(requests.get(im, stream=True).raw if str(im).startswith('http') else im), im
+                    im, f = Image.open(safe_requests.get(im, stream=True).raw if str(im).startswith('http') else im), im
                     im = np.asarray(exif_transpose(im))
                 elif isinstance(im, Image.Image):  # PIL Image
                     im, f = np.asarray(exif_transpose(im)), getattr(im, 'filename', f) or f
