@@ -8,6 +8,7 @@ from abc import ABCMeta, abstractmethod
 from pathlib import Path
 
 import yaml
+import fickling
 
 try:
     from yaml import CLoader as Loader, CDumper as Dumper
@@ -55,7 +56,7 @@ class JsonHandler(BaseFileHandler):
 
 class PickleHandler(BaseFileHandler):
     def load_from_fileobj(self, file, **kwargs):
-        return pickle.load(file, **kwargs)
+        return fickling.load(file, **kwargs)
 
     def load_from_path(self, filepath, **kwargs):
         return super(PickleHandler, self).load_from_path(filepath, mode="rb", **kwargs)
