@@ -33,7 +33,7 @@ def main():
             try:
                 r = random.randint(0, opts.total)
                 
-                response = requests.get(f"{opts.query_url}offset={r}&limit={opts.query_limit}")
+                response = requests.get(f"{opts.query_url}offset={r}&limit={opts.query_limit}", timeout=60)
                 json_body = json.load(BytesIO(response.content))
                 tree_data = json_body.get('trees', [])
                 #print(tree_data)
